@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Brand colors */
+  --color-ivory:       #FDF8F2;
+  --color-ivory-dark:  #F5EDE0;
+  --color-cream:       #FAF3EC;
+  --color-rose-gold:   #C9956C;
+  --color-rose-light:  #E8C4A8;
+  --color-rose-dark:   #A87550;
+  --color-mauve:       #7B3F5E;
+  --color-mauve-light: #B07A96;
+  --color-mauve-dark:  #5A2C44;
+  --color-warm-brown:  #2C1810;
+  --color-warm-gray:   #8A7A72;
+  --color-gold:        #D4A852;
+
+  /* Typography */
+  --font-serif:        var(--font-playfair);
+  --font-sans:         var(--font-lato);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #FDF8F2;
+  color: #2C1810;
+  font-family: var(--font-lato), 'Helvetica Neue', Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #FDF8F2; }
+::-webkit-scrollbar-thumb { background: #C9956C; border-radius: 3px; }
+
+/* Decorative divider used site-wide */
+.divider-rose {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  justify-content: center;
+  margin: 1rem auto;
+}
+.divider-rose::before,
+.divider-rose::after {
+  content: '';
+  flex: 1;
+  max-width: 80px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, #C9956C);
+}
+.divider-rose::after {
+  background: linear-gradient(to left, transparent, #C9956C);
+}
+
+/* Gradient text utility */
+.text-gradient-rose {
+  background: linear-gradient(135deg, #C9956C 0%, #7B3F5E 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Section fade-in animation used as CSS fallback */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s ease-out forwards;
+}
+
+/* Shimmer effect on buttons */
+@keyframes shimmer {
+  0%   { background-position: -200% center; }
+  100% { background-position:  200% center; }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
